@@ -6,7 +6,7 @@ import os
 
 # --- PAGE CONFIG ---
 st.set_page_config(
-    page_title="S³PARC | Intelligent Safety Engine",
+    page_title="박병준 | Intelligent Safety Engine",
     page_icon="🛡️",
     layout="centered"
 )
@@ -178,7 +178,7 @@ if "results" not in st.session_state:
 # --- [UI] APP FLOW ---
 if not st.session_state.analyzed:
     # --- STEP 1: INPUT FORM ---
-    st.markdown("<div class='main-header'>지능형 안전 진단 엔진 S³PARC</div>", unsafe_allow_html=True)
+    st.markdown("<div class='main-header'>지능형 안전 진단 엔진 박병준</div>", unsafe_allow_html=True)
     st.markdown("<div class='sub-header'>데이터 기반의 사고 예측 및 법규/기술 대응 가이드를 제공합니다.</div>", unsafe_allow_html=True)
     
     with st.container():
@@ -196,7 +196,7 @@ if not st.session_state.analyzed:
                                  placeholder="구체적인 작업 내용을 입력하면 지식 베이스와 연동하여 리스크를 분석합니다.")
         
         if st.button("실시간 리스크 진단하기"):
-            with st.spinner("S³PARC 엔진이 지식 베이스를 탐색 중입니다..."):
+            with st.spinner("박병준 엔진이 지식 베이스를 탐색 중입니다..."):
                 time.sleep(1.5)
                 score, color, label, cards, matched = analyze_risk(work_desc, weather)
                 st.session_state.results = {
@@ -243,7 +243,7 @@ else:
         """, unsafe_allow_html=True)
         
     # Academic Note
-    with st.expander("📍 정재욱 교수님 제출용: 지식 베이스 연동 근거"):
+    with st.expander("📍 박병준 제출용: 지식 베이스 연동 근거"):
         st.write(f"분석 결과 총 {len(res['matched'])}건의 유사 과거 사고 사례가 탐지되었습니다.")
         for m in res['matched'][:3]:
             st.info(f"유사 사례: {m['name']}")
@@ -252,4 +252,4 @@ else:
         st.session_state.analyzed = False
         st.rerun()
 
-st.markdown("<div style='text-align: center; color: #86868B; font-size: 0.8rem; padding: 3rem;'>© 2026 S³PARC Research Lab.</div>", unsafe_allow_html=True)
+st.markdown("<div style='text-align: center; color: #86868B; font-size: 0.8rem; padding: 3rem;'>© 2026 박병준 Research Lab.</div>", unsafe_allow_html=True)
